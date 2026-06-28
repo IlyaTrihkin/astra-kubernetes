@@ -1,0 +1,16 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: astra-logger-ingress
+spec:
+  rules:
+  - host: astra-logger.local
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: astra-logger-service
+            port:
+              number: 80
